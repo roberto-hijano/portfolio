@@ -1,1 +1,49 @@
+# Secretos y credenciales (NUNCA subir a Git)
+*.env
+.env.*
+!.env.example
+*.env.local
+*.key
+*.pem
+*.crt
+*.p12
+id_rsa*
+id_ed25519*
+*secret*
+*password*
+vault_pass*
+restic.env
+!restic.env.example
 
+# Imágenes de disco y artefactos de virtualización
+*.qcow2
+*.img
+*.iso
+*.vdi
+*.vmdk
+
+# Backups locales y temporales
+*.sql
+!services/mariadb/init.sql.example
+*.sql.gz
+*.tar.gz
+*.zip
+*.log
+*.tmp
+
+# Dependencias de la aplicación (Laravel / Node)
+application/vendor/
+application/node_modules/
+application/storage/*.key
+application/public/build/
+application/bootstrap/cache/*.php
+
+# Ansible
+*.retry
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*~

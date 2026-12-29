@@ -1,0 +1,8 @@
+# Plantilla de configuración de glpi-agent en nodos Debian
+# /etc/glpi-agent/conf.d/hospit.cfg
+
+server = https://glpi.sierrasalud.lan/front/inventory.php
+tag = HOSPIT-IT
+no-ssl-check = 0
+ca-cert-file = /usr/local/share/ca-certificates/hospit-ca.crt
+delaytime = 3600

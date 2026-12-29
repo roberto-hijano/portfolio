@@ -1,0 +1,12 @@
+[mysqld]
+# Escuchar únicamente en la IP privada de srv-db (VLAN 20)
+bind-address            = 10.10.20.20
+port                    = 3306
+
+character-set-server    = utf8mb4
+collation-server        = utf8mb4_unicode_ci
+
+# Seguridad básica
+skip-name-resolve       = 1
+local_infile            = 0
+max_connections         = 100

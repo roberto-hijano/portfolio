@@ -1,0 +1,9 @@
+zone "sierrasalud.lan" {
+    type master;
+    file "/etc/bind/zones/db.sierrasalud.lan";
+};
+
+zone "10.10.in-addr.arpa" {
+    type master;
+    file "/etc/bind/zones/db.10.10";
+};

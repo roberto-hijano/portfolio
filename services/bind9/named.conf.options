@@ -1,0 +1,26 @@
+acl "hospit-internal" {
+    10.10.10.0/24;
+    10.10.20.0/24;
+    10.10.30.0/24;
+    10.10.40.0/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on { 127.0.0.1; 10.10.30.10; };
+    listen-on-v6 { none; };
+
+    recursion yes;
+    allow-query { hospit-internal; localhost; };
+    allow-recursion { hospit-internal; localhost; };
+    allow-transfer { none; };
+
+    forwarders {
+        1.1.1.1;
+        9.9.9.9;
+    };
+
+    dnssec-validation auto;
+    version "not disclosed";
+};

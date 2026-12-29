@@ -1,0 +1,21 @@
+$TTL    604800
+@       IN      SOA     srv-red.sierrasalud.lan. admin.sierrasalud.lan. (
+                        2026122901      ; Serial
+                        604800          ; Refresh
+                        86400           ; Retry
+                        2419200         ; Expire
+                        604800 )        ; Negative Cache TTL
+
+@       IN      NS      srv-red.sierrasalud.lan.
+
+; VLAN 10 - Gestión
+1.10    IN      PTR     fw-opnsense.sierrasalud.lan.
+10.10   IN      PTR     srv-mgmt.sierrasalud.lan.
+20.10   IN      PTR     srv-backup.sierrasalud.lan.
+
+; VLAN 20 - DMZ / Web y BD
+10.20   IN      PTR     srv-web.sierrasalud.lan.
+20.20   IN      PTR     srv-db.sierrasalud.lan.
+
+; VLAN 30 - Servicios de red
+10.30   IN      PTR     srv-red.sierrasalud.lan.

@@ -1,0 +1,13 @@
+-- Plantilla de inicialización de BD para Laravel (NO guardar contraseñas reales aquí)
+CREATE DATABASE IF NOT EXISTS hospit_citas
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'hospit_app'@'10.10.20.10'
+  IDENTIFIED BY 'CAMBIAR_PASSWORD_SEGURA';
+
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, DROP, REFERENCES
+  ON hospit_citas.*
+  TO 'hospit_app'@'10.10.20.10';
+
+FLUSH PRIVILEGES;

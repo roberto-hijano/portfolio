@@ -1,0 +1,29 @@
+#!/usr/sbin/nft -f
+# Reglas locales de nftables para srv-db (10.10.20.20)
+# Necesarias porque el tráfico srv-web -> srv-db es intra-VLAN y NO pasa por OPNsense
+
+flush ruleset
+
+table inet filter {
+    chain input {
+        type filter hook input priority 0; policy drop;
+
+        iifname "lo" accept
+        ct state established,related accept
+        icmp type echo-request ip saddr 10.10.10.0/24 accept
+
+        # MariaDB solo desde srv-web y red de gestión
+        ip saddr { 10.10.20.10, 10.10.10.0/24 } tcp dport 3306 accept
+
+        # SSH, Cockpit y Zabbix Agent (pasivo) solo desde VLAN 10
+        ip saddr 10.10.10.0/24 tcp dport { 22, 9090, 10050 } accept
+    }
+
+    chain forward {
+        type filter hook forward priority 0; policy drop;
+    }
+
+    chain output {
+        type filter hook output priority 0; policy accept;
+    }
+}

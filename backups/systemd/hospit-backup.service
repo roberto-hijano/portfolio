@@ -1,0 +1,8 @@
+[Unit]
+Description=Copia de seguridad diaria con Restic (HOSPIT-IT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/backup-files.sh

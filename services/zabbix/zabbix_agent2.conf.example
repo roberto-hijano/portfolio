@@ -1,0 +1,11 @@
+# Plantilla de /etc/zabbix/zabbix_agent2.conf para los nodos de HOSPIT-IT
+# Sustituir HOSTNAME_NODO por srv-red, srv-web, srv-db, srv-backup, cli-test
+
+PidFile=/run/zabbix/zabbix_agent2.pid
+LogFile=/var/log/zabbix/zabbix_agent2.log
+LogFileSize=10
+
+Server=10.10.10.10
+ServerActive=10.10.10.10
+Hostname=HOSTNAME_NODO
+Timeout=5

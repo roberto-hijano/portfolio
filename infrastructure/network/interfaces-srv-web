@@ -1,0 +1,15 @@
+# /etc/network/interfaces para srv-web (VLAN 20)
+
+auto lo
+iface lo inet loopback
+
+auto enp1s0
+iface enp1s0 inet manual
+
+auto enp1s0.20
+iface enp1s0.20 inet static
+    address 10.10.20.10/24
+    gateway 10.10.20.1
+    vlan-raw-device enp1s0
+    dns-nameservers 10.10.30.10
+    dns-search sierrasalud.lan

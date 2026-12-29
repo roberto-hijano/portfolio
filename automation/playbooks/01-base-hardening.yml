@@ -1,0 +1,45 @@
+---
+- name: Configuración base y hardening común (HOSPIT-IT)
+  hosts: servidores
+  become: true
+  tasks:
+    - name: Actualizar caché de paquetes
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Instalar paquetes base de administración y seguridad
+      ansible.builtin.apt:
+        name:
+          - vlan
+          - nftables
+          - fail2ban
+          - unattended-upgrades
+          - curl
+          - ca-certificates
+          - htop
+          - cockpit
+        state: present
+
+    - name: Habilitar servicios básicos
+      ansible.builtin.service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - nftables
+        - fail2ban
+        - cockpit.socket
+
+    - name: Deshabilitar acceso SSH de root
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: 'PermitRootLogin no'
+      notify: Reiniciar SSH
+
+  handlers:
+    - name: Reiniciar SSH
+      ansible.builtin.service:
+        name: ssh
+        state: restarted

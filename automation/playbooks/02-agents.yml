@@ -1,0 +1,40 @@
+---
+- name: Instalar y configurar agentes de Zabbix y GLPI
+  hosts: servidores
+  become: true
+  vars:
+    zabbix_server_ip: 10.10.10.10
+  tasks:
+    - name: Instalar zabbix-agent2 y glpi-agent
+      ansible.builtin.apt:
+        name:
+          - zabbix-agent2
+          - glpi-agent
+        state: present
+
+    - name: Configurar zabbix-agent2
+      ansible.builtin.copy:
+        dest: /etc/zabbix/zabbix_agent2.conf
+        content: |
+          PidFile=/run/zabbix/zabbix_agent2.pid
+          LogFile=/var/log/zabbix/zabbix_agent2.log
+          Server={{ zabbix_server_ip }}
+          ServerActive={{ zabbix_server_ip }}
+          Hostname={{ inventory_hostname }}
+        mode: '0644'
+      notify: Reiniciar zabbix-agent2
+
+    - name: Habilitar agentes
+      ansible.builtin.service:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop:
+        - zabbix-agent2
+        - glpi-agent
+
+  handlers:
+    - name: Reiniciar zabbix-agent2
+      ansible.builtin.service:
+        name: zabbix-agent2
+        state: restarted
