@@ -1,0 +1,4 @@
+<network>
+  <name>hospit-trunk</name>
+  <bridge name='virbr-hospit' stp='on' delay='0'/>
+</network>
