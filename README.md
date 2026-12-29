@@ -1,133 +1,67 @@
 # HOSPIT-IT
 
-**Infraestructura IT virtualizada para un entorno sanitario**
+Infraestructura IT virtualizada para **Hospital Sierra Salud** (organización ficticia).
 
-HOSPIT-IT es un proyecto académico de ASIR orientado al diseño, despliegue, administración, seguridad y monitorización de una infraestructura informática integral para una organización sanitaria ficticia: **Hospital Sierra Salud**.
+Este es mi proyecto académico de **ASIR**, donde diseño, despliego y administro desde cero un entorno informático completo usando exclusivamente software libre y de código abierto. El objetivo es simular un entorno real que combine redes segmentadas, servicios centrales, monitorización, automatización, copias de seguridad y una aplicación web propia de citas médicas.
 
-El proyecto utiliza tecnologías gratuitas y de código abierto para construir un entorno virtualizado que integra servicios de red, servidores, gestión IT, monitorización, automatización, copias de seguridad y una aplicación web propia para la gestión de citas médicas.
+---
 
 ## Objetivos
 
-- Diseñar e implementar una infraestructura IT virtualizada.
-- Configurar redes segmentadas mediante VLAN.
-- Desplegar servicios de red como DNS y DHCP.
-- Administrar servidores GNU/Linux.
-- Implementar una aplicación web de gestión de citas médicas.
-- Centralizar la monitorización de los sistemas.
-- Gestionar inventario e incidencias IT.
-- Automatizar tareas administrativas.
-- Implementar políticas de copias de seguridad y recuperación.
-- Aplicar medidas de seguridad y hardening.
+* Diseñar y desplegar una infraestructura virtualizada en un laboratorio aislado.
+* Segmentar el tráfico mediante VLAN y aplicar reglas de firewall.
+* Configurar servicios esenciales de red y sistemas (DNS, DHCP, web y base de datos).
+* Desarrollar e integrar una aplicación web de gestión de citas médicas.
+* Centralizar la monitorización, el inventario de equipos y la gestión de incidencias.
+* Automatizar tareas repetitivas y definir una estrategia de copias de seguridad.
+* Aplicar buenas prácticas de seguridad y *hardening* en todos los nodos.
+
+---
 
 ## Arquitectura tecnológica
 
 | Área | Tecnologías |
-|---|---|
-| Sistema operativo | Debian GNU/Linux |
-| Virtualización | KVM, QEMU y libvirt |
-| Administración | Cockpit |
-| Firewall y routing | OPNsense Community |
-| Redes | VLAN 802.1Q, IPv4 y NAT |
-| DNS | BIND9 |
-| DHCP | Kea DHCP |
-| Servidor web | Nginx |
-| Backend web | Laravel y PHP |
-| Frontend | HTML5, CSS3, JavaScript y Bootstrap |
-| Base de datos | MariaDB |
-| Gestión IT | GLPI y GLPI Agent |
-| Monitorización | Zabbix |
-| Automatización | Ansible, Bash y PowerShell |
-| Copias de seguridad | Restic |
-| Control de versiones | Git |
+| :--- | :--- |
+| **Sistema operativo** | Debian GNU/Linux |
+| **Virtualización** | KVM, QEMU y libvirt |
+| **Administración** | Cockpit |
+| **Firewall y routing** | OPNsense Community |
+| **Redes** | VLAN 802.1Q, IPv4 y NAT |
+| **DNS / DHCP** | BIND9 y Kea DHCP |
+| **Servidor web** | Nginx |
+| **Aplicación web** | Laravel (PHP), HTML5, CSS3, JS y Bootstrap |
+| **Base de datos** | MariaDB |
+| **Gestión IT** | GLPI y GLPI Agent |
+| **Monitorización** | Zabbix |
+| **Automatización** | Ansible, Bash y PowerShell |
+| **Copias de seguridad** | Restic |
+| **Control de versiones** | Git |
 
-### Ampliaciones previstas
+**Posibles ampliaciones:** Samba Active Directory, LDAP y Kerberos, WireGuard y centralización de logs.
 
-- Samba Active Directory.
-- LDAP y Kerberos.
-- WireGuard.
-- Centralización de logs.
+---
 
 ## Aplicación web
 
-La infraestructura alojará una aplicación web propia para la gestión de citas médicas de Hospital Sierra Salud.
+La plataforma gestiona las citas médicas de *Hospital Sierra Salud* con tres perfiles de usuario:
 
-La aplicación contempla tres perfiles:
+* **Paciente:** registro, consulta de disponibilidad, reserva, modificación y cancelación de citas.
+* **Médico:** consulta de su agenda y gestión de horarios disponibles.
+* **Administrador:** gestión de pacientes, profesionales, especialidades y citas.
 
-- **Paciente:** registro, consulta de disponibilidad, reserva, modificación y cancelación de citas.
-- **Médico:** consulta de agenda y gestión de disponibilidad.
-- **Administrador:** gestión de pacientes, profesionales, especialidades y citas.
+---
 
-La aplicación utilizará Laravel y PHP en el backend, HTML5, CSS3, JavaScript y Bootstrap en el frontend, y MariaDB como sistema gestor de bases de datos.
-
-## Organización del repositorio
+## Estructura del repositorio
 
 ```text
 hospit-it/
 ├── README.md
 ├── .gitignore
-├── docs/
-├── diagrams/
-├── infrastructure/
-├── services/
-├── application/
-├── automation/
-├── backups/
-└── evidence/
-```
-
-- `docs/`: documentación técnica y manuales.
-- `diagrams/`: diagramas de arquitectura y red.
-- `infrastructure/`: configuraciones de infraestructura y red.
-- `services/`: configuraciones de los servicios desplegados.
-- `application/`: aplicación web y documentación asociada.
-- `automation/`: playbooks y scripts administrativos.
-- `backups/`: procedimientos y políticas de respaldo.
-- `evidence/`: capturas y resultados de pruebas.
-
-## Seguridad
-
-La infraestructura contempla:
-
-- Segmentación de red mediante VLAN.
-- Filtrado del tráfico mediante firewall.
-- Acceso administrativo restringido.
-- Uso de SSH y HTTPS.
-- Control de permisos y privilegios.
-- Actualización y hardening de sistemas.
-- Protección y recuperación de datos.
-- Monitorización de servicios y eventos.
-
-## Alcance y limitaciones
-
-HOSPIT-IT es un proyecto académico desarrollado en un laboratorio virtualizado y aislado.
-
-No está destinado a prestar asistencia sanitaria real, no se integra con infraestructuras hospitalarias reales y no gestiona historiales clínicos ni información médica real. Los datos utilizados serán ficticios.
-
-## Estado del proyecto
-
-El desarrollo se realizará por fases. Las tecnologías y componentes descritos representan el alcance previsto y no implican que todos estén ya desplegados o verificados.
-
-| Componente | Estado |
-|---|---|
-| Planificación y diseño | Pendiente |
-| Virtualización | Pendiente |
-| Redes y firewall | Pendiente |
-| DNS y DHCP | Pendiente |
-| Servidores web y base de datos | Pendiente |
-| Aplicación Laravel | Pendiente |
-| GLPI | Pendiente |
-| Zabbix | Pendiente |
-| Restic | Pendiente |
-| Automatización | Pendiente |
-| Seguridad y hardening | Pendiente |
-| Pruebas finales | Pendiente |
-
-Los estados se actualizarán conforme se complete y verifique cada componente.
-
-## Licencia y tecnologías
-
-El proyecto utiliza herramientas gratuitas y de código abierto, respetando las licencias individuales de cada tecnología. Las configuraciones y desarrollos propios se documentarán en este repositorio.
-
----
-
-**Proyecto académico de Administración de Sistemas Informáticos en Red (ASIR).**
+├── docs/            # Documentación técnica y manuales
+├── diagrams/        # Diagramas de arquitectura y red
+├── infrastructure/  # Configuraciones de virtualización y red
+├── services/        # Configuraciones de los servicios desplegados
+├── application/     # Código y documentación de la web en Laravel
+├── automation/      # Playbooks de Ansible y scripts administrativos
+├── backups/         # Políticas y scripts de respaldo con Restic
+└── evidence/        # Capturas y pruebas de verificación
